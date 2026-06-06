@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue 3 Plan Picker</title>
+    <style>
+        body {
+            background-color: #dbe5e7;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: #4a5568;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        .title {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: normal;
+            line-height: 1.6;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+        .plans {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .plan {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .plan:hover {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        .active-plan {
+            border: 3px solid #3182ce;
+            padding: 21px;
+        }
+        .plan-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app" class="container">
+        <h1 class="title">Coffee Plans</h1>
+        <h2 class="subtitle">
+            We travel the world to source the very best single origin coffee for you
+        </h2>
+        <plan-picker></plan-picker>
+    </div>
+
+    <script type="text/x-template" id="plan-template">
+        <div class="plan" :class="{'active-plan' : selected}" @click="select">
+            <div class="description">
+                <span class="plan-title">
+                    {{ name }}
+                </span>
+            </div>
+        </div>
+    </script>
+
+    <script type="text/x-template" id="plan-picker-template">
+        <div class="plans">
+            <plan
+                v-for="plan in plans"
+                :key="plan"
+                :name="plan"
+                :selected="plan === selectedPlan"
+                @select="selectPlan"
+            ></plan>
+        </div>
+    </script>
+
+    <script src="https://unpkg.com/vue@3"></script>
+    <script src="app.js"></script>
+</body>
+</html>
